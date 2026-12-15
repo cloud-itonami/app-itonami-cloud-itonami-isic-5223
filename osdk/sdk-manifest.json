@@ -1,0 +1,90 @@
+{
+  "ontologyRid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-cloud-itonami-isic-522-v1",
+  "ontologyApiName": "cloudItonamiAppItonamiCloudItonamiIsic5223",
+  "ontologySha256": "bd121c7bd30c0ad39f82273235d88cee0979cef73835aef8658b848585110ede",
+  "ontologyMetadataSha256": "cfee3624bf58497803ac4a90604255b524d612a8dd73759108ab7b3e5dcb6976",
+  "sdkTreeSha256": "067735a67014785096347e3203045f40b6a49d47fe40347b5da374c5df334008",
+  "fileCount": 20,
+  "files": [
+    {
+      "path": "sdk/OntologyMetadata.ts",
+      "sha256": "08031da740b91dd2a555ffa37e584102a7d7294f21218dd36a6dd0a194336236"
+    },
+    {
+      "path": "sdk/index.ts",
+      "sha256": "3afa5bb00a9f03a63463d10fd098952171c1a195b216f1bb88a23a240333e75e"
+    },
+    {
+      "path": "sdk/ontology/actions.ts",
+      "sha256": "f840c690efb7cb0ddd925014581e1515dbfe299c4e137bb6ae89c1115b23a572"
+    },
+    {
+      "path": "sdk/ontology/actions/allocateAtcSlot.ts",
+      "sha256": "755d6919d13bd6bc4ca981acce83c8a4e7792ee6ba05a89bd85cf5f23deb47a6"
+    },
+    {
+      "path": "sdk/ontology/actions/initiateGroundHandlingContract.ts",
+      "sha256": "13cc7e84e1d52747f0b6efa26e9a42c847075176a8ab0a968dedbff6e5849741"
+    },
+    {
+      "path": "sdk/ontology/actions/logRoboticInspection.ts",
+      "sha256": "be37db5c319bbbbdb01f533a29567f7f31a9b56d963ca382ef4f3852e2d5cc69"
+    },
+    {
+      "path": "sdk/ontology/actions/registerAerodromeFacility.ts",
+      "sha256": "2ccb399625a39753c413817484ff6da5a7b0e645570e79128bcdb7f4791ac6c4"
+    },
+    {
+      "path": "sdk/ontology/actions/renewSafetyCertification.ts",
+      "sha256": "679cbc3eef83b1b31904f73e1b0adfde85eb5c6e319b0585904be25a48cfec3b"
+    },
+    {
+      "path": "sdk/ontology/actions/settleReconciliationEntry.ts",
+      "sha256": "1714a716bd10f16e715668c58928ac34fca578b2a6012eb35adbee0f3dc2fff5"
+    },
+    {
+      "path": "sdk/ontology/agents.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    },
+    {
+      "path": "sdk/ontology/interfaces.ts",
+      "sha256": "880015bae18831f601d8d4b2bac91a534e2cc2b1b79c6e75658dbf90cf86e3b5"
+    },
+    {
+      "path": "sdk/ontology/interfaces/DomainGovernedArtifact.ts",
+      "sha256": "5cbbf2c3538403a5a6795aa4b1f9bf2381615b18177f869720aa7c1023563263"
+    },
+    {
+      "path": "sdk/ontology/objects.ts",
+      "sha256": "c8af2a0bb9ba9852522084b9b051222118b7e610ff0dc656f7d4a732a4165fc5"
+    },
+    {
+      "path": "sdk/ontology/objects/AerodromeFacility.ts",
+      "sha256": "1ded9e60722a3112d095ee0bac0f47d533f1b2f1066cb2c5297d1c3976424090"
+    },
+    {
+      "path": "sdk/ontology/objects/GroundHandlingService.ts",
+      "sha256": "62ea3c36134fc320df1ad5c83870851254f34edf11e396695348a82869e7d50c"
+    },
+    {
+      "path": "sdk/ontology/objects/ReconciliationEntry.ts",
+      "sha256": "f5222a228c00e67cd8d3a58c41561dc463dda1e48629870fcd53f602335ae170"
+    },
+    {
+      "path": "sdk/ontology/objects/RunwayInspectionRecord.ts",
+      "sha256": "207e5bab09608e4350fd9865aeae8075aac09fe32190b6e9858b92196dd79843"
+    },
+    {
+      "path": "sdk/ontology/objects/SafetyCertification.ts",
+      "sha256": "6e97ff06ce912ad4e052cb191e7d2d7b574ea8abe1ad6af70624a197de3352d1"
+    },
+    {
+      "path": "sdk/ontology/objects/SlotBookingRecord.ts",
+      "sha256": "8683f1c50f97ae453bbc7890699872ab111835c968746edd4f408e8ed812a577"
+    },
+    {
+      "path": "sdk/ontology/queries.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    }
+  ]
+}

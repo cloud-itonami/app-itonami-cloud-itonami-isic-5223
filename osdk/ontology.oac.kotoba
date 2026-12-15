@@ -1,0 +1,122 @@
+; Pure Kotoba S-form Companion Ontology for cloud-itonami/app-itonami-cloud-itonami-isic-5223
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology cloud.itonami.airportoperationsgroundhandling.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:as-of "2026-12-15")
+  (:authority "cloud-itonami/app-itonami-cloud-itonami-isic-5223")
+  (:iri-base "https://itonami.cloud/ns/airport-operations-ground-handling#")
+
+  (class :airport-operations-ground-handling/AerodromeFacility
+    (:extends [:kotoba/Resource])
+    (:implements [:airport-operations-ground-handling/DomainGovernedArtifact])
+    (:primary-key :airport-operations-ground-handling/entityId)
+    (:required [:airport-operations-ground-handling/entityId :airport-operations-ground-handling/facilityCode :airport-operations-ground-handling/certificationLevel :airport-operations-ground-handling/runwayCount :airport-operations-ground-handling/apronAreaSquareMeters :airport-operations-ground-handling/lastSafetyAudit :airport-operations-ground-handling/isActive])
+    (:invariant "An aerodrome facility must hold a valid SafetyCertification with a matching certificateType before any GroundHandlingService can be initiate")
+    (:meaning "governor"))
+
+  (class :airport-operations-ground-handling/GroundHandlingService
+    (:extends [:kotoba/Resource])
+    (:implements [:airport-operations-ground-handling/DomainGovernedArtifact])
+    (:primary-key :airport-operations-ground-handling/entityId)
+    (:required [:airport-operations-ground-handling/entityId :airport-operations-ground-handling/serviceCode :airport-operations-ground-handling/serviceCategory :airport-operations-ground-handling/turnaroundTimeMinutes :airport-operations-ground-handling/costPerOperation :airport-operations-ground-handling/contractStart :airport-operations-ground-handling/contractEnd])
+    (:invariant "A GroundHandlingService cannot generate a ReconciliationEntry until all associated RunwayInspectionRecords have remediationRequired set to f")
+    (:meaning "phase"))
+
+  (class :airport-operations-ground-handling/RunwayInspectionRecord
+    (:extends [:kotoba/Resource])
+    (:implements [:airport-operations-ground-handling/DomainGovernedArtifact])
+    (:primary-key :airport-operations-ground-handling/entityId)
+    (:required [:airport-operations-ground-handling/entityId :airport-operations-ground-handling/inspectionId :airport-operations-ground-handling/surfaceType :airport-operations-ground-handling/robotId :airport-operations-ground-handling/defectCount :airport-operations-ground-handling/severityScore :airport-operations-ground-handling/inspectionTimestamp])
+    (:invariant "A SlotBookingRecord must have a non-null actualTime before its associated GroundHandlingService can produce a settled ReconciliationEntry.")
+    (:meaning "governor"))
+
+  (class :airport-operations-ground-handling/SlotBookingRecord
+    (:extends [:kotoba/Resource])
+    (:implements [:airport-operations-ground-handling/DomainGovernedArtifact])
+    (:primary-key :airport-operations-ground-handling/entityId)
+    (:required [:airport-operations-ground-handling/entityId :airport-operations-ground-handling/slotReference :airport-operations-ground-handling/aircraftRegistration :airport-operations-ground-handling/movementType :airport-operations-ground-handling/scheduledTime :airport-operations-ground-handling/actualTime :airport-operations-ground-handling/delayMinutes])
+    (:invariant "Every RunwayInspectionRecord must reference a robotId that is registered in the facility's robotics inventory before the record is accepted.")
+    (:meaning "registry"))
+
+  (class :airport-operations-ground-handling/SafetyCertification
+    (:extends [:kotoba/Resource])
+    (:implements [:airport-operations-ground-handling/DomainGovernedArtifact])
+    (:primary-key :airport-operations-ground-handling/entityId)
+    (:required [:airport-operations-ground-handling/entityId :airport-operations-ground-handling/certificateId :airport-operations-ground-handling/issuingAuthority :airport-operations-ground-handling/certificateType :airport-operations-ground-handling/validFrom :airport-operations-ground-handling/validUntil :airport-operations-ground-handling/isRenewable])
+    (:invariant "A SafetyCertification must be renewed before validUntil expires; an expired certification blocks new GroundHandlingService contracts.")
+    (:meaning "phase"))
+
+  (class :airport-operations-ground-handling/ReconciliationEntry
+    (:extends [:kotoba/Resource])
+    (:implements [:airport-operations-ground-handling/DomainGovernedArtifact])
+    (:primary-key :airport-operations-ground-handling/entityId)
+    (:required [:airport-operations-ground-handling/entityId :airport-operations-ground-handling/reconciliationId :airport-operations-ground-handling/amountJpy :airport-operations-ground-handling/status :airport-operations-ground-handling/settledAt :airport-operations-ground-handling/discrepancyFlag])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "A financial or operational reconciliation record between the ground-handling operator and an airline for a completed service."))
+
+  (relation :airport-operations-ground-handling/facilityOperatesService
+    (:from :airport-operations-ground-handling/AerodromeFacility)
+    (:to :airport-operations-ground-handling/GroundHandlingService)
+    (:foreign-key :airport-operations-ground-handling/entityId))
+
+  (relation :airport-operations-ground-handling/serviceCoversInspection
+    (:from :airport-operations-ground-handling/GroundHandlingService)
+    (:to :airport-operations-ground-handling/RunwayInspectionRecord)
+    (:foreign-key :airport-operations-ground-handling/entityId))
+
+  (relation :airport-operations-ground-handling/facilityHoldsCertification
+    (:from :airport-operations-ground-handling/AerodromeFacility)
+    (:to :airport-operations-ground-handling/SafetyCertification)
+    (:foreign-key :airport-operations-ground-handling/entityId))
+
+  (relation :airport-operations-ground-handling/slotAssignedToService
+    (:from :airport-operations-ground-handling/SlotBookingRecord)
+    (:to :airport-operations-ground-handling/GroundHandlingService)
+    (:foreign-key :airport-operations-ground-handling/entityId))
+
+  (relation :airport-operations-ground-handling/serviceGeneratesReconciliation
+    (:from :airport-operations-ground-handling/GroundHandlingService)
+    (:to :airport-operations-ground-handling/ReconciliationEntry)
+    (:foreign-key :airport-operations-ground-handling/entityId))
+
+  (action :airport-operations-ground-handling/register-aerodrome-facility
+    (:target :airport-operations-ground-handling/AerodromeFacility)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Create a new aerodrome facility record with initial safety certification scope and runway inventory."))
+
+  (action :airport-operations-ground-handling/initiate-ground-handling-contract
+    (:target :airport-operations-ground-handling/GroundHandlingService)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Open a new ground-handling service contract between the operator and an airline for baggage, fueling, or turnaround."))
+
+  (action :airport-operations-ground-handling/log-robotic-inspection
+    (:target :airport-operations-ground-handling/RunwayInspectionRecord)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Record a robotics-assisted runway or taxiway inspection result including defect count and severity score."))
+
+  (action :airport-operations-ground-handling/allocate-atc-slot
+    (:target :airport-operations-ground-handling/SlotBookingRecord)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Book or allocate an air traffic control slot for an aircraft movement at the aerodrome."))
+
+  (action :airport-operations-ground-handling/renew-safety-certification
+    (:target :airport-operations-ground-handling/SafetyCertification)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Extend the validity period of an existing safety certification or ground-handling license."))
+
+  (action :airport-operations-ground-handling/settle-reconciliation-entry
+    (:target :airport-operations-ground-handling/ReconciliationEntry)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Mark a reconciliation entry as settled after matching with the airline's financial records."))
+
+)
