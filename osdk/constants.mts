@@ -1,11 +1,33 @@
 export const REPO_FULL_NAME = "cloud-itonami/app-itonami-cloud-itonami-isic-5223" as const;
 export const ONTOLOGY_RID = "ri.ontology.main.ontology.cloud-itonami-app-itonami-cloud-itonami-isic-522-v1" as const;
-export const ONTOLOGY_NAMESPACE = "cloud.itonami.airportoperationsgroundhandling" as const;
+export const ONTOLOGY_NAMESPACE = "cloud.itonami.isic5223" as const;
 export const ONTOLOGY_API_NAME = "cloudItonamiAppItonamiCloudItonamiIsic5223" as const;
-export const ONTOLOGY_DISPLAY_NAME = "Community Airport Operations & Ground Handling" as const;
-export const ONTOLOGY_SUMMARY = "Ontology for ISIC Rev.5 5223 — airport operation, air traffic control services, and independent third-party ground handling performed on behalf of multiple airlines." as const;
-export const INTERFACE_API_NAME = "DomainGovernedArtifact" as const;
-export const SDK_PACKAGE_NAME = "@itonami/airport-operations-ground-handling-osdk/1" as const;
+export const ONTOLOGY_DISPLAY_NAME = "ISIC-5223 Canonical Taxonomy" as const;
+export const ONTOLOGY_SUMMARY = "ISIC-5223: cloud-itonami-5223" as const;
+export const INTERFACE_API_NAME = "gov.DomainGovernedArtifact" as const;
+export const CROSS_ONTOLOGY_MODE = true as const;
+export const ONTOLOGY_VERIFICATION_STATE = "confirmed" as const;
+export const CANONICAL_PARENT_OBJECT = "oac.BunruiTaikeiScheme" as const;
+export const CANONICAL_PARENT_INTERFACE = "oac.SangyoKeizaiBunrui" as const;
+export const IMPORTED_ONTOLOGY_REFS = ["west-manifest.governance-core (gov.DomainGovernedArtifact, gov.RepositoryAnchor)","itonami.oac.keisan.shushu (oac.BunruiTaikeiScheme)"] as const;
+export const CROSS_ONTOLOGY_LINKS = [
+  {
+    "apiName": "isic5223ToRepositoryAnchor",
+    "fromObject": "Isic5223SchemeEntry",
+    "targetObject": "gov.RepositoryAnchor",
+    "targetOntology": "west-manifest.governance-core",
+    "foreignKey": "repositoryAnchorId"
+  },
+  {
+    "apiName": "isic5223ToCanonicalParent",
+    "fromObject": "Isic5223SchemeEntry",
+    "targetObject": "oac.BunruiTaikeiScheme",
+    "targetOntology": "itonami.oac.keisan.shushu",
+    "foreignKey": "canonicalTargetId"
+  }
+] as const;
+export const MD_DOCS_INDEXED = 11 as const;
+export const SDK_PACKAGE_NAME = "@itonami/isic-5223-osdk/1" as const;
 export const GREEN_CROSS_ADR = "ADR-2608130100" as const;
 export const CREDENTIAL_CARDS_ADR = "ADR-0093" as const;
 export const RESERVED_YATAVERSE_PORT = 8788 as const;
@@ -17,37 +39,23 @@ export const GOVERNANCE_STATUSES = ["admitted", "passed", "recorded", "blocked"]
 export type GovernanceStatus = (typeof GOVERNANCE_STATUSES)[number];
 
 export const OBJECT_TYPE_PRIMARY_KEYS = {
-  "AerodromeFacility": "entityId",
-  "GroundHandlingService": "entityId",
-  "RunwayInspectionRecord": "entityId",
-  "SlotBookingRecord": "entityId",
-  "SafetyCertification": "entityId",
-  "ReconciliationEntry": "entityId"
+  "Isic5223SchemeEntry": "schemeEntryId",
+  "Isic5223ConceptNode": "conceptNodeId",
+  "Isic5223CrosswalkEdge": "crosswalkEdgeId",
+  "Isic5223Receipt": "receiptId"
 } as const;
 export const ACTION_BINDINGS = {
-  "register-aerodrome-facility": {
-    "objectType": "AerodromeFacility",
-    "primaryKey": "entityId"
+  "confirm-taxonomy-scheme": {
+    "objectType": "Isic5223SchemeEntry",
+    "primaryKey": "schemeEntryId"
   },
-  "initiate-ground-handling-contract": {
-    "objectType": "GroundHandlingService",
-    "primaryKey": "entityId"
+  "register-concept-node": {
+    "objectType": "Isic5223ConceptNode",
+    "primaryKey": "conceptNodeId"
   },
-  "log-robotic-inspection": {
-    "objectType": "RunwayInspectionRecord",
-    "primaryKey": "entityId"
-  },
-  "allocate-atc-slot": {
-    "objectType": "SlotBookingRecord",
-    "primaryKey": "entityId"
-  },
-  "renew-safety-certification": {
-    "objectType": "SafetyCertification",
-    "primaryKey": "entityId"
-  },
-  "settle-reconciliation-entry": {
-    "objectType": "ReconciliationEntry",
-    "primaryKey": "entityId"
+  "record-crosswalk-edge": {
+    "objectType": "Isic5223CrosswalkEdge",
+    "primaryKey": "crosswalkEdgeId"
   }
 } as const;
 export type ActionApiName = keyof typeof ACTION_BINDINGS;

@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { GroundHandlingService } from './GroundHandlingService.js';
+import type { Isic5223ConceptNode } from './Isic5223ConceptNode.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -15,39 +15,40 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace SlotBookingRecord {
+export namespace Isic5223CrosswalkEdge {
   export type PropertyKeys =
-    | 'actualTime'
-    | 'aircraftRegistration'
+    | 'canonicalTargetId'
+    | 'conceptNodeId'
     | 'createdAt'
-    | 'delayMinutes'
+    | 'crosswalkEdgeId'
     | 'egressPermitted'
-    | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'movementType'
-    | 'scheduledTime'
-    | 'slotReference'
+    | 'mappingRelation'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'targetConceptCode'
+    | 'targetSchemeCode'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly assignedSlots: GroundHandlingService.ObjectSet;
+    readonly sourceConcept: $SingleLinkAccessor<Isic5223ConceptNode>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'ActualTime'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly actualTime: $PropType['timestamp'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'AircraftRegistration'
+     *   display name: 'ConceptNodeId'
      */
-    readonly aircraftRegistration: $PropType['string'] | undefined;
+    readonly conceptNodeId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -57,21 +58,15 @@ export namespace SlotBookingRecord {
     /**
      *   property status: active
      *
-     *   display name: 'DelayMinutes'
+     *   display name: 'CrosswalkEdgeId'
      */
-    readonly delayMinutes: $PropType['integer'] | undefined;
+    readonly crosswalkEdgeId: $PropType['string'];
     /**
      *   property status: active
      *
      *   display name: 'EgressPermitted'
      */
     readonly egressPermitted: $PropType['boolean'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'EntityId'
-     */
-    readonly entityId: $PropType['string'];
     /**
      *   property status: active
      *
@@ -87,21 +82,33 @@ export namespace SlotBookingRecord {
     /**
      *   property status: active
      *
-     *   display name: 'MovementType'
+     *   display name: 'MappingRelation'
      */
-    readonly movementType: $PropType['string'] | undefined;
+    readonly mappingRelation: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ScheduledTime'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly scheduledTime: $PropType['timestamp'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SlotReference'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly slotReference: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'TargetConceptCode'
+     */
+    readonly targetConceptCode: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'TargetSchemeCode'
+     */
+    readonly targetSchemeCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -117,35 +124,35 @@ export namespace SlotBookingRecord {
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<SlotBookingRecord, SlotBookingRecord.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isic5223CrosswalkEdge, Isic5223CrosswalkEdge.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof SlotBookingRecord.Props = keyof SlotBookingRecord.Props,
-  > = $Osdk.Instance<SlotBookingRecord, OPTIONS, K>;
+    K extends keyof Isic5223CrosswalkEdge.Props = keyof Isic5223CrosswalkEdge.Props,
+  > = $Osdk.Instance<Isic5223CrosswalkEdge, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof SlotBookingRecord.Props = keyof SlotBookingRecord.Props,
+    K extends keyof Isic5223CrosswalkEdge.Props = keyof Isic5223CrosswalkEdge.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface SlotBookingRecord extends $ObjectTypeDefinition {
+export interface Isic5223CrosswalkEdge extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'SlotBookingRecord';
-  primaryKeyApiName: 'entityId';
+  apiName: 'Isic5223CrosswalkEdge';
+  primaryKeyApiName: 'crosswalkEdgeId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: SlotBookingRecord.ObjectSet;
-    props: SlotBookingRecord.Props;
-    linksType: SlotBookingRecord.Links;
-    strictProps: SlotBookingRecord.StrictProps;
-    requiredProps: 'entityId';
-    apiName: 'SlotBookingRecord';
-    description: 'An air traffic control slot allocation or booking for an aircraft movement at the aerodrome.';
-    displayName: 'Slot Booking Record';
+    objectSet: Isic5223CrosswalkEdge.ObjectSet;
+    props: Isic5223CrosswalkEdge.Props;
+    linksType: Isic5223CrosswalkEdge.Links;
+    strictProps: Isic5223CrosswalkEdge.StrictProps;
+    requiredProps: 'crosswalkEdgeId';
+    apiName: 'Isic5223CrosswalkEdge';
+    description: 'Deterministic typed crosswalk link connecting ISIC-5223 concepts to external registries.';
+    displayName: 'ISIC-5223 Crosswalk Edge';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -153,30 +160,30 @@ export interface SlotBookingRecord extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      assignedSlots: $ObjectMetadata.Link<GroundHandlingService, true>;
+      sourceConcept: $ObjectMetadata.Link<Isic5223ConceptNode, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'entityId';
+    primaryKeyApiName: 'crosswalkEdgeId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'ActualTime'
+       *   display name: 'CanonicalTargetId'
        */
-      actualTime: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'AircraftRegistration'
+       *   display name: 'ConceptNodeId'
        */
-      aircraftRegistration: $PropertyDef<'string', 'nullable', 'single'>;
+      conceptNodeId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -186,21 +193,15 @@ export interface SlotBookingRecord extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'DelayMinutes'
+       *   display name: 'CrosswalkEdgeId'
        */
-      delayMinutes: $PropertyDef<'integer', 'nullable', 'single'>;
+      crosswalkEdgeId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'EgressPermitted'
        */
       egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'EntityId'
-       */
-      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -216,21 +217,33 @@ export interface SlotBookingRecord extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'MovementType'
+       *   display name: 'MappingRelation'
        */
-      movementType: $PropertyDef<'string', 'nullable', 'single'>;
+      mappingRelation: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ScheduledTime'
+       *   display name: 'OntologyVerificationState'
        */
-      scheduledTime: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SlotReference'
+       *   display name: 'RepositoryAnchorId'
        */
-      slotReference: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'TargetConceptCode'
+       */
+      targetConceptCode: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'TargetSchemeCode'
+       */
+      targetSchemeCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -244,21 +257,21 @@ export interface SlotBookingRecord extends $ObjectTypeDefinition {
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
     };
-    rid: 'ri.SlotBookingRecord';
+    rid: 'ri.Isic5223CrosswalkEdge';
     status: 'ACTIVE';
-    titleProperty: 'entityId';
+    titleProperty: 'crosswalkEdgeId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const SlotBookingRecord = {
+export const Isic5223CrosswalkEdge = {
   type: 'object',
-  apiName: 'SlotBookingRecord',
+  apiName: 'Isic5223CrosswalkEdge',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'entityId',
+  primaryKeyApiName: 'crosswalkEdgeId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.SlotBookingRecord',
+    rid: 'ri.Isic5223CrosswalkEdge',
   },
-} satisfies SlotBookingRecord & { internalDoNotUseMetadata: { rid: string } } as SlotBookingRecord;
+} satisfies Isic5223CrosswalkEdge & { internalDoNotUseMetadata: { rid: string } } as Isic5223CrosswalkEdge;
