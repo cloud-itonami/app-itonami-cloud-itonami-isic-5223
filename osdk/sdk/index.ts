@@ -1,23 +1,16 @@
-export {
-  allocateAtcSlot,
-  initiateGroundHandlingContract,
-  logRoboticInspection,
-  registerAerodromeFacility,
-  renewSafetyCertification,
-  settleReconciliationEntry,
-} from './ontology/actions.js';
+export { confirmTaxonomyScheme, recordCrosswalkEdge, registerConceptNode } from './ontology/actions.js';
 export * as $Actions from './ontology/actions.js';
 export {} from './ontology/agents.js';
 export * as $Agents from './ontology/agents.js';
 export { DomainGovernedArtifact } from './ontology/interfaces.js';
 export * as $Interfaces from './ontology/interfaces.js';
 export {
-  AerodromeFacility,
-  GroundHandlingService,
-  ReconciliationEntry,
-  RunwayInspectionRecord,
-  SafetyCertification,
-  SlotBookingRecord,
+  RepositoryAnchor,
+  Isic5223ConceptNode,
+  Isic5223CrosswalkEdge,
+  Isic5223Receipt,
+  Isic5223SchemeEntry,
+  BunruiTaikeiScheme,
 } from './ontology/objects.js';
 export * as $Objects from './ontology/objects.js';
 export {} from './ontology/queries.js';

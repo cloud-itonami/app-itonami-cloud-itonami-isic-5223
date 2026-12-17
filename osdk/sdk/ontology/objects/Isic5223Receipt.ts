@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { GroundHandlingService } from './GroundHandlingService.js';
+import type { Isic5223SchemeEntry } from './Isic5223SchemeEntry.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -15,27 +15,34 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace RunwayInspectionRecord {
+export namespace Isic5223Receipt {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
-    | 'defectCount'
     | 'egressPermitted'
-    | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'inspectionId'
-    | 'inspectionTimestamp'
-    | 'robotId'
-    | 'severityScore'
-    | 'surfaceType'
+    | 'ontologyVerificationState'
+    | 'receiptId'
+    | 'repositoryAnchorId'
+    | 'rootCid'
+    | 'schemeEntryId'
+    | 'storageBackend'
     | 'updatedAt'
-    | 'validationDigest';
+    | 'validationDigest'
+    | 'verifiedAt';
 
   export interface Links {
-    readonly coveredService: $SingleLinkAccessor<GroundHandlingService>;
+    readonly schemeEntry: $SingleLinkAccessor<Isic5223SchemeEntry>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -45,21 +52,9 @@ export namespace RunwayInspectionRecord {
     /**
      *   property status: active
      *
-     *   display name: 'DefectCount'
-     */
-    readonly defectCount: $PropType['integer'] | undefined;
-    /**
-     *   property status: active
-     *
      *   display name: 'EgressPermitted'
      */
     readonly egressPermitted: $PropType['boolean'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'EntityId'
-     */
-    readonly entityId: $PropType['string'];
     /**
      *   property status: active
      *
@@ -75,33 +70,39 @@ export namespace RunwayInspectionRecord {
     /**
      *   property status: active
      *
-     *   display name: 'InspectionId'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly inspectionId: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'InspectionTimestamp'
+     *   display name: 'ReceiptId'
      */
-    readonly inspectionTimestamp: $PropType['timestamp'] | undefined;
+    readonly receiptId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'RobotId'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly robotId: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SeverityScore'
+     *   display name: 'RootCid'
      */
-    readonly severityScore: $PropType['double'] | undefined;
+    readonly rootCid: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SurfaceType'
+     *   display name: 'SchemeEntryId'
      */
-    readonly surfaceType: $PropType['string'] | undefined;
+    readonly schemeEntryId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'StorageBackend'
+     */
+    readonly storageBackend: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -114,38 +115,44 @@ export namespace RunwayInspectionRecord {
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'VerifiedAt'
+     */
+    readonly verifiedAt: $PropType['timestamp'] | undefined;
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<RunwayInspectionRecord, RunwayInspectionRecord.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isic5223Receipt, Isic5223Receipt.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof RunwayInspectionRecord.Props = keyof RunwayInspectionRecord.Props,
-  > = $Osdk.Instance<RunwayInspectionRecord, OPTIONS, K>;
+    K extends keyof Isic5223Receipt.Props = keyof Isic5223Receipt.Props,
+  > = $Osdk.Instance<Isic5223Receipt, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof RunwayInspectionRecord.Props = keyof RunwayInspectionRecord.Props,
+    K extends keyof Isic5223Receipt.Props = keyof Isic5223Receipt.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface RunwayInspectionRecord extends $ObjectTypeDefinition {
+export interface Isic5223Receipt extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'RunwayInspectionRecord';
-  primaryKeyApiName: 'entityId';
+  apiName: 'Isic5223Receipt';
+  primaryKeyApiName: 'receiptId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: RunwayInspectionRecord.ObjectSet;
-    props: RunwayInspectionRecord.Props;
-    linksType: RunwayInspectionRecord.Links;
-    strictProps: RunwayInspectionRecord.StrictProps;
-    requiredProps: 'entityId';
-    apiName: 'RunwayInspectionRecord';
-    description: 'A robotics-assisted inspection event for a runway or taxiway surface, capturing condition findings and remediation status.';
-    displayName: 'Runway Inspection Record';
+    objectSet: Isic5223Receipt.ObjectSet;
+    props: Isic5223Receipt.Props;
+    linksType: Isic5223Receipt.Links;
+    strictProps: Isic5223Receipt.StrictProps;
+    requiredProps: 'receiptId';
+    apiName: 'Isic5223Receipt';
+    description: 'Content-addressed CARv2 / B2 persistence receipt for ISIC-5223.';
+    displayName: 'ISIC-5223 Yataverse Receipt';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -153,18 +160,24 @@ export interface RunwayInspectionRecord extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      coveredService: $ObjectMetadata.Link<GroundHandlingService, false>;
+      schemeEntry: $ObjectMetadata.Link<Isic5223SchemeEntry, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'entityId';
+    primaryKeyApiName: 'receiptId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -174,21 +187,9 @@ export interface RunwayInspectionRecord extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'DefectCount'
-       */
-      defectCount: $PropertyDef<'integer', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'EgressPermitted'
        */
       egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'EntityId'
-       */
-      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -204,33 +205,39 @@ export interface RunwayInspectionRecord extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'InspectionId'
+       *   display name: 'OntologyVerificationState'
        */
-      inspectionId: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'InspectionTimestamp'
+       *   display name: 'ReceiptId'
        */
-      inspectionTimestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      receiptId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RobotId'
+       *   display name: 'RepositoryAnchorId'
        */
-      robotId: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SeverityScore'
+       *   display name: 'RootCid'
        */
-      severityScore: $PropertyDef<'double', 'nullable', 'single'>;
+      rootCid: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SurfaceType'
+       *   display name: 'SchemeEntryId'
        */
-      surfaceType: $PropertyDef<'string', 'nullable', 'single'>;
+      schemeEntryId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'StorageBackend'
+       */
+      storageBackend: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -243,22 +250,28 @@ export interface RunwayInspectionRecord extends $ObjectTypeDefinition {
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'VerifiedAt'
+       */
+      verifiedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
     };
-    rid: 'ri.RunwayInspectionRecord';
+    rid: 'ri.Isic5223Receipt';
     status: 'ACTIVE';
-    titleProperty: 'entityId';
+    titleProperty: 'receiptId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const RunwayInspectionRecord = {
+export const Isic5223Receipt = {
   type: 'object',
-  apiName: 'RunwayInspectionRecord',
+  apiName: 'Isic5223Receipt',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'entityId',
+  primaryKeyApiName: 'receiptId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.RunwayInspectionRecord',
+    rid: 'ri.Isic5223Receipt',
   },
-} satisfies RunwayInspectionRecord & { internalDoNotUseMetadata: { rid: string } } as RunwayInspectionRecord;
+} satisfies Isic5223Receipt & { internalDoNotUseMetadata: { rid: string } } as Isic5223Receipt;
